@@ -1,4 +1,9 @@
 {% set pipeline = resource %}
+{% set lastHistory = pipeline.histories|first %}
+{% set result = lastHistory ? lastHistory.result : null %}
+{% set downloadUrl = result is iterable and result.download_url is defined ? result.download_url : null %}
+{# The URL comes from a step result: only paths and HTTP(S) URLs are linked, never e.g. "javascript:". #}
+{% set isDownloadable = downloadUrl and (downloadUrl starts with '/' or downloadUrl starts with 'https://' or downloadUrl starts with 'http://') %}
 
 <table class="ui celled striped table">
     <tbody>
@@ -38,5 +43,16 @@
         <td>{{ 'bout_de_code_sylius_etl_plugin.grid.finished_at'|trans }}</td>
         <td>{{ pipeline.finishedAt ? pipeline.finishedAt|date : '-' }}</td>
     </tr>
+    {% if isDownloadable %}
+    <tr>
+        <td>{{ 'bout_de_code_sylius_etl_plugin.ui.export_file'|trans }}</td>
+        <td>
+            <a class="ui small primary labeled icon button" href="{{ downloadUrl }}" target="_blank" rel="noopener noreferrer">
+                <i class="download icon"></i>
+                {{ 'bout_de_code_sylius_etl_plugin.ui.download'|trans }}
+            </a>
+        </td>
+    </tr>
+    {% endif %}
     </tbody>
 </table>

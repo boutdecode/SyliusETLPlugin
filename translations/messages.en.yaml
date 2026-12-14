@@ -8,6 +8,8 @@ bout_de_code_sylius_etl_plugin:
     step: "Step"
     input: "Input"
     result: "Result"
+    export_file: "Exported file"
+    download: "Download"
     etl: "ETL"
     dashboard: "Dashboard"
     dashboard_subtitle: "Overview of your ETL pipelines"
