@@ -1,0 +1,5 @@
+{% set description = data|cron_description %}
+{% if description %}
+    {{ description }}<br>
+{% endif %}
+<code>{{ data }}</code>

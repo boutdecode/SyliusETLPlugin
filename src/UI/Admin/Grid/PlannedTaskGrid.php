@@ -47,7 +47,7 @@ final class PlannedTaskGrid extends AbstractGrid implements ResourceAwareGridInt
                     ->setLabel('bout_de_code_sylius_etl_plugin.grid.enabled'),
             )
             ->addField(
-                StringField::create('schedule')
+                TwigField::create('schedule', '@BoutDeCodeSyliusETLPlugin/admin/grid/field/schedule.html.twig')
                     ->setLabel('bout_de_code_sylius_etl_plugin.grid.schedule'),
             )
             ->addField(

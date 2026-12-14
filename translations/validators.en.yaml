@@ -1,0 +1,3 @@
+bout_de_code_sylius_etl_plugin:
+  cron_expression:
+    invalid: "{{ value }} is not a valid cron expression."
