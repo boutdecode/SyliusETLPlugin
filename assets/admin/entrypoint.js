@@ -5,6 +5,7 @@ import html from './html.js';
 import StepConfiguratorContainer from './components/step-configurator/StepConfiguratorContainer.js';
 import StepConfigurationOverrideConfigurator from './components/step-configuration-override/StepConfigurationOverrideConfigurator.js';
 import PipelineInputSelector from './components/pipeline-input/PipelineInputSelector.js';
+import mountCronPreview from './components/cron-preview/mountCronPreview.js';
 
 function detectPipelineInputType(value) {
     if (!value || value === 'null' || value === '[]' || value === '{}') {
@@ -84,4 +85,5 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-controller="step-configurator"]').forEach(mountStepConfigurator);
     document.querySelectorAll('[data-controller="step-configuration-override"]').forEach(mountStepConfigurationOverride);
     document.querySelectorAll('[data-controller="pipeline-input"]').forEach(mountPipelineInput);
+    document.querySelectorAll('[data-controller="cron-preview"]').forEach(mountCronPreview);
 });

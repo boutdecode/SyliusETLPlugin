@@ -16,7 +16,7 @@
     </tr>
     <tr>
         <td>{{ 'bout_de_code_sylius_etl_plugin.grid.schedule'|trans }}</td>
-        <td>{{ plannedTask.schedule }}</td>
+        <td>{% include '@BoutDeCodeSyliusETLPlugin/admin/grid/field/schedule.html.twig' with {data: plannedTask.schedule} only %}</td>
     </tr>
     </tbody>
 </table>

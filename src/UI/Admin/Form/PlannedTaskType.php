@@ -8,6 +8,7 @@ use BoutDeCode\ETLCoreBundle\Core\Domain\Data\Provider\WorkflowProvider;
 use BoutDeCode\SyliusETLPlugin\Core\Infrastructure\Persistence\ORM\Entity\Pipeline;
 use BoutDeCode\SyliusETLPlugin\Core\Infrastructure\Persistence\ORM\Entity\PlannedTask;
 use BoutDeCode\SyliusETLPlugin\Core\Infrastructure\Persistence\ORM\Entity\Workflow;
+use BoutDeCode\SyliusETLPlugin\UI\Admin\Validator\CronExpression;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
@@ -20,12 +21,15 @@ use Symfony\Component\Form\FormEvents;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 class PlannedTaskType extends AbstractType
 {
     public function __construct(
         private readonly RequestStack $requestStack,
         private readonly WorkflowProvider $workflowProvider,
+        private readonly UrlGeneratorInterface $urlGenerator,
     ) {
     }
 
@@ -73,6 +77,15 @@ class PlannedTaskType extends AbstractType
             ->add('schedule', TextType::class, [
                 'label' => 'bout_de_code_sylius_etl_plugin.form.schedule',
                 'help' => 'bout_de_code_sylius_etl_plugin.form.schedule_help',
+                'empty_data' => '',
+                'attr' => [
+                    'data-controller' => 'cron-preview',
+                    'data-url' => $this->urlGenerator->generate('bout_de_code_sylius_etl_plugin_admin_cron_description'),
+                ],
+                'constraints' => [
+                    new NotBlank(),
+                    new CronExpression(),
+                ],
             ])
         ;
 
